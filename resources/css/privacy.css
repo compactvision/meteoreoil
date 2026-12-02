@@ -1,0 +1,36 @@
+.premium-site .privacy-policy {
+    max-width: 63rem;
+    padding-block: clamp(42px, 7vw, 90px);
+}
+
+.privacy-policy section + section {
+    margin-top: 32px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+}
+
+.premium-site .privacy-policy h2 {
+    margin-bottom: 13px;
+    font-size: clamp(1.35rem, 3.3vw, 2.15rem);
+    line-height: 1.15;
+}
+
+.privacy-policy :is(p, address) {
+    max-width: 72ch;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.privacy-policy p + :is(p, address) {
+    margin-top: 11px;
+}
+
+.privacy-policy address {
+    font-style: normal;
+}
+
+.privacy-notice {
+    margin-block: 12px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}

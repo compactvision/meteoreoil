@@ -1,0 +1,242 @@
+.commercial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2.2vw, 28px);
+}
+
+.commercial-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: clamp(22px, 3vw, 37px);
+    gap: 15px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: #f8f9fd;
+}
+
+.commercial-card-icon {
+    display: grid;
+    width: 45px;
+    height: 45px;
+    place-items: center;
+    margin-bottom: 7px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--red);
+}
+
+.premium-site .commercial-card :is(h2, h3) {
+    font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.13;
+}
+
+.commercial-card p,
+.commercial-form-layout > div > p,
+.commercial-market-heading p {
+    color: var(--muted);
+}
+
+.commercial-card p {
+    font-size: 0.96rem;
+    line-height: 1.6;
+}
+
+.commercial-card > .text-link {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 9px;
+}
+
+.commercial-card .text-link svg {
+    display: inline;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.commercial-link-list,
+.commercial-contact-links {
+    display: grid;
+    gap: 8px;
+}
+
+.commercial-contact-links {
+    margin-top: auto;
+    padding-top: 9px;
+}
+
+.commercial-contact-links a {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--red);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.commercial-contact-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.commercial-contact-links svg {
+    flex: none;
+    margin-top: 5px;
+}
+
+.commercial-family-card {
+    align-self: start;
+}
+
+.commercial-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: clamp(26px, 6vw, 88px);
+}
+
+.commercial-form-layout > div > p,
+.commercial-market-heading p {
+    margin-top: 16px;
+}
+
+.commercial-partner-list {
+    display: grid;
+    gap: 9px;
+    margin: 23px 0;
+    padding-left: 21px;
+    list-style: disc;
+    font-weight: 650;
+}
+
+.commercial-partner-list li::marker {
+    color: var(--red);
+}
+
+.commercial-form {
+    min-width: 0;
+    padding: clamp(18px, 4vw, 38px);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--paper);
+}
+
+.commercial-form fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 17px;
+    gap: 15px;
+}
+
+.commercial-form-full {
+    grid-column: 1 / -1;
+}
+
+.commercial-form label,
+.commercial-market-selector label {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    font-size: 0.88rem;
+    font-weight: 650;
+}
+
+.commercial-form :is(input, select, textarea),
+.commercial-market-selector select {
+    width: 100%;
+    min-height: 45px;
+    padding: 9px 11px;
+    border: 1px solid #7b87a4;
+    border-radius: 4px;
+    background: #f8f9fd;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.commercial-form textarea {
+    resize: vertical;
+}
+
+.commercial-form [aria-invalid='true'] {
+    border-color: var(--red);
+}
+
+.commercial-form-hint,
+.commercial-form-actions p {
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.commercial-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 20px;
+}
+
+.commercial-form .button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.commercial-form-status {
+    margin-top: 16px;
+    font-size: 0.94rem;
+    font-weight: 650;
+}
+
+.commercial-form-status[role='alert'] {
+    color: var(--red);
+}
+
+.commercial-market-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 26px;
+    margin-bottom: 29px;
+}
+
+.commercial-market-selector {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px;
+}
+
+.commercial-market-selector label {
+    min-width: 0;
+    flex: 1 1 185px;
+}
+
+.commercial-market-selector .button {
+    min-height: 45px;
+}
+
+.commercial-market-selector .button:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+
+@media (max-width: 850px) {
+    .commercial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .commercial-form-layout,
+    .commercial-market-heading {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .commercial-grid,
+    .commercial-form fieldset {
+        grid-template-columns: 1fr;
+    }
+}

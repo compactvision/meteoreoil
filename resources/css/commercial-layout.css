@@ -1,0 +1,449 @@
+.commercial-header .header-row {
+    display: grid;
+    height: auto;
+    grid-template-areas: 'brand tools' 'commerce commerce';
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 14px;
+    padding-block: 8px 0;
+}
+
+.commercial-header .brand {
+    grid-area: brand;
+    justify-self: start;
+}
+
+.commercial-header .brand img {
+    width: clamp(96px, 25vw, 144px);
+}
+
+.commercial-header .header-actions {
+    grid-area: tools;
+    gap: 6px;
+}
+
+.header-language {
+    display: grid;
+    min-width: 38px;
+    height: 42px;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.header-language:hover {
+    color: var(--red);
+}
+
+.commercial-header .header-actions .icon-button {
+    display: grid;
+    width: 42px;
+    height: 42px;
+}
+
+.header-commerce {
+    display: flex;
+    grid-area: commerce;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    padding-block: 7px;
+    border-top: 1px solid var(--line);
+}
+
+.header-partner {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 5px;
+    font-size: clamp(0.7rem, 3.2vw, 0.85rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.header-partner:hover {
+    color: var(--red);
+}
+
+.commercial-header .button.header-shop {
+    min-height: 42px;
+    gap: 6px;
+    padding-inline: 10px;
+    font-size: clamp(0.62rem, 2.75vw, 0.72rem);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.commercial-header .mobile-menu .header-row {
+    display: flex;
+    min-height: 65px;
+    padding-block: 8px;
+}
+
+.commercial-header .mobile-menu-links .nav-link {
+    display: flex;
+    min-height: 47px;
+    align-items: center;
+    padding-block: 9px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.12rem;
+    font-weight: 650;
+}
+
+.commercial-header .nav-link[aria-current='page'] {
+    color: var(--red);
+}
+
+.premium-site :is(section, footer)[id] {
+    scroll-margin-top: 124px;
+}
+
+@media (min-width: 1024px) {
+    .commercial-header .header-row {
+        grid-template-areas: 'brand commerce tools' 'nav nav nav';
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 5px 17px;
+        padding-block: 7px 0;
+    }
+
+    .commercial-header .desktop-nav {
+        display: flex;
+        grid-area: nav;
+        justify-content: space-between;
+        gap: 14px;
+        border-top: 1px solid var(--line);
+        font-size: clamp(0.76rem, 1.1vw, 0.9rem);
+        font-weight: 660;
+    }
+
+    .commercial-header .desktop-nav .nav-link {
+        display: flex;
+        min-height: 42px;
+        align-items: center;
+        white-space: nowrap;
+    }
+
+    .commercial-header .header-actions .mobile-toggle {
+        display: none;
+    }
+
+    .header-commerce {
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .commercial-header .button.header-shop {
+        padding-inline: 16px;
+    }
+}
+
+.commercial-hero .hero-layout {
+    min-height: clamp(520px, 67svh, 720px);
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.66fr);
+    gap: clamp(22px, 6vw, 100px);
+    padding-block: 50px;
+}
+
+.commercial-hero h1 {
+    max-width: 14ch;
+    font-size: clamp(2.3rem, 5.45vw, 5.4rem);
+    text-wrap: balance;
+}
+
+.commercial-hero .hero-visual::after {
+    background: linear-gradient(
+        90deg,
+        #10182dfc,
+        #131b35ea 32%,
+        #19223f92 68%,
+        #151d36a3
+    );
+}
+
+.hero-product {
+    width: min(100%, 320px);
+    justify-self: end;
+    padding: clamp(11px, 2vw, 25px);
+    border: 1px solid #ffffff69;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 18px 55px #080b1790;
+}
+
+.hero-product img {
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+    object-fit: contain;
+}
+
+.commercial-benefits {
+    background: #f5f7fc;
+}
+
+.commercial-benefits h2,
+.commercial-home-services h2,
+.commercial-network h2,
+.commercial-advice h2 {
+    font-size: clamp(1.75rem, 3.7vw, 3rem);
+    line-height: 1.08;
+}
+
+.commercial-benefit-grid,
+.commercial-advice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 25px;
+    border: 1px solid var(--line);
+    background: var(--line);
+}
+
+.commercial-benefit-grid article,
+.commercial-advice-card {
+    padding: clamp(15px, 3vw, 25px);
+    background: white;
+}
+
+.commercial-benefit-grid svg,
+.commercial-advice-card svg {
+    color: var(--red);
+}
+
+.commercial-benefit-grid h3,
+.commercial-advice-card h3,
+.commercial-service-card h3 {
+    margin-block: 11px 7px;
+    font-size: clamp(1rem, 2.15vw, 1.25rem);
+    line-height: 1.18;
+    text-transform: none;
+}
+
+.commercial-benefit-grid p,
+.commercial-advice-card p,
+.commercial-service-card p {
+    color: var(--muted);
+    font-size: 0.91rem;
+}
+
+.commercial-service-grid,
+.commercial-network-grid,
+.commercial-story {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(15px, 4vw, 54px);
+}
+
+.commercial-service-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.commercial-service-card img {
+    width: 100%;
+    height: clamp(150px, 22vw, 280px);
+    object-fit: cover;
+}
+
+.commercial-service-content {
+    position: relative;
+    padding: 14px 42px 23px 20px;
+}
+
+.commercial-service-card svg {
+    position: absolute;
+    top: 26px;
+    right: 15px;
+    color: var(--red);
+}
+
+.commercial-service-card:hover,
+.commercial-advice-card:hover {
+    color: var(--red);
+}
+
+.commercial-network {
+    background: var(--night);
+    color: #fff;
+}
+
+.commercial-network-grid article {
+    display: grid;
+    justify-items: start;
+    gap: 13px;
+    padding: clamp(17px, 3.6vw, 38px);
+    border: 1px solid #ffffff3b;
+}
+
+.commercial-network-grid article > svg {
+    color: #fb7779;
+}
+
+.commercial-network-grid p {
+    color: #e1e7f6;
+}
+
+.commercial-network-grid .button.secondary {
+    border-color: #ffffff78;
+    color: white;
+}
+
+.commercial-network-grid .button.secondary:hover {
+    background: #fff;
+    color: var(--ink);
+}
+
+.commercial-advice-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.commercial-advice-card svg:last-child {
+    margin-top: auto;
+    padding-top: 5px;
+}
+
+.commercial-story h2 {
+    font-size: clamp(1.65rem, 3.4vw, 2.65rem);
+    line-height: 1.08;
+}
+
+.commercial-story p,
+.advice-article p,
+.verification-result {
+    margin-block: 0 14px;
+}
+
+.commercial-story h2 + p {
+    margin-top: 14px;
+}
+
+.premium-site .advice-article {
+    max-width: 66rem;
+    font-size: 1.04rem;
+}
+
+.advice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.footer-section-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer-company a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.catalog-query-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-block: 13px 20px;
+}
+
+.verification-form {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.catalog-query-row input,
+.verification-form input {
+    width: min(100%, 450px);
+    min-height: 47px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: white;
+}
+
+.verification-result {
+    padding: 14px;
+    border: 1px solid var(--line);
+    background: var(--stone);
+}
+
+.card-detail-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 700px) {
+    .commercial-hero .hero-layout {
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        padding-block: 34px;
+    }
+
+    .commercial-hero .hero-visual::after {
+        background: linear-gradient(
+            0deg,
+            #131b3570,
+            #111a328a 35%,
+            #11172df5 75%
+        );
+    }
+
+    .commercial-hero .hero-image {
+        width: 100%;
+        object-position: 72% 58%;
+    }
+
+    .commercial-hero .hero-links {
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .commercial-hero .hero-links .button {
+        min-height: 44px;
+        padding-inline: 10px;
+        font-size: 0.63rem;
+        letter-spacing: 0.035em;
+    }
+
+    .hero-product {
+        width: 124px;
+        justify-self: start;
+        padding: 7px;
+    }
+
+    .hero-product img {
+        height: 112px;
+    }
+
+    .commercial-benefit-grid,
+    .commercial-advice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .commercial-story,
+    .commercial-network-grid,
+    .commercial-service-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 370px) {
+    .commercial-advice-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

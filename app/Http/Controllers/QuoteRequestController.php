@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\MeteoreCatalog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +13,9 @@ class QuoteRequestController extends Controller
 {
     public function __invoke(Request $request): JsonResponse
     {
+        $productSizes = array_column(MeteoreCatalog::products(), 'sizes', 'id');
+        $availableSizes = array_unique(array_merge(...array_values($productSizes)));
+
         $quote = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'company' => ['nullable', 'string', 'max:150'],
@@ -19,17 +23,18 @@ class QuoteRequestController extends Controller
             'phone' => ['nullable', 'string', 'max:50'],
             'country' => ['nullable', 'string', 'max:100'],
             'message' => ['nullable', 'string', 'max:5000'],
-            'lines' => ['required', 'array', 'list', 'max:22'],
+            'lines' => ['required', 'array', 'list', 'max:'.count($productSizes)],
             'lines.*' => ['required', 'array:productId,size,pack,quantity'],
-            'lines.*.productId' => ['required', 'integer', 'between:1,22', 'distinct'],
-            'lines.*.size' => ['required', 'integer', Rule::in([1, 5, 20, 210])],
+            'lines.*.productId' => ['required', 'integer', Rule::in(array_keys($productSizes)), 'distinct'],
+            'lines.*.size' => ['required', 'integer', Rule::in($availableSizes)],
             'lines.*.pack' => ['required', Rule::in(['bidons', 'cartons', 'futs'])],
             'lines.*.quantity' => ['required', 'integer', 'between:1,10000'],
         ]);
 
         foreach ($quote['lines'] as $line) {
-            if ((int) $line['productId'] === 22 && (int) $line['size'] === 1) {
-                throw ValidationException::withMessages(['lines' => 'AdBlue est disponible en 5, 20 et 210 L.']);
+            $sizes = $productSizes[(int) $line['productId']];
+            if (! in_array((int) $line['size'], $sizes, true)) {
+                throw ValidationException::withMessages(['lines' => __('validation.in', ['attribute' => 'lines'])]);
             }
         }
 

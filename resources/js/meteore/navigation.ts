@@ -1,27 +1,52 @@
 export const navigation = [
-    ['/', 'Accueil'],
-    ['/actualites', 'Actualité'],
-    ['/presentation', 'Présentation'],
-    ['/produits', 'Nos produits MÉTÉORE'],
-    ['/garantie', 'Garantie'],
-    ['/contact', 'Contact'],
-    ['/allo-moteur', 'Allo Moteur'],
+    ['/', 'Accueil', 'Home'],
+    ['/presentation', 'Qui sommes-nous ?', 'About us'],
+    ['/produits', 'Nos produits', 'Products'],
+    ['/services', 'Nos services', 'Services'],
+    ['/secteurs', 'Nos secteurs d’activité', 'Industries'],
+    ['/distributeurs', 'Nos distributeurs', 'Distributors'],
+    ['/actualites', 'Actualités', 'News'],
+    ['/contact', 'Contact', 'Contact'],
 ] as const;
 
 export const presentationLinks = [
-    ['la-marque', 'La Marque', 'La Marque'],
-    ['philosophie', 'Philosophie', 'Notre Philosophie'],
-    ['solutions', 'Gamme de solutions', 'Notre gamme de solutions'],
-    ['pourquoi', 'Pourquoi MÉTÉORE', 'Pourquoi choisir MÉTÉORE'],
-    ['livraison', 'Livraison', 'Où pouvons-nous livrer'],
-    ['entreprise', 'Notre entreprise', 'Notre entreprise'],
+    ['la-marque', 'La marque', 'The brand'],
+    ['philosophie', 'Philosophie', 'Our approach'],
+    ['solutions', 'Gamme de solutions', 'Our range'],
+    ['pourquoi', 'Pourquoi MÉTÉORE', 'Why MÉTÉORE'],
+    ['livraison', 'Livraison', 'Delivery'],
+    ['entreprise', 'Notre entreprise', 'Our company'],
 ] as const;
 
 export type Page =
     | 'home'
     | 'actualites'
-    | 'presentation'
     | 'produits'
+    | 'produit'
     | 'garantie'
     | 'contact'
-    | 'allo-moteur';
+    | 'presentation'
+    | 'allo-moteur'
+    | 'services'
+    | 'secteurs'
+    | 'distributeurs'
+    | 'devenir-distributeur'
+    | 'boutique'
+    | 'trouver-mon-lubrifiant'
+    | 'conseils'
+    | 'article'
+    | 'professionnels'
+    | 'authenticite'
+    | 'mentions-legales'
+    | 'politique-de-confidentialite';
+
+export function localizedHref(href: string, english: boolean) {
+    if (
+        !english ||
+        !href.startsWith('/') ||
+        href.startsWith('//') ||
+        /^\/en(?:[/?#]|$)/.test(href)
+    )
+        return href;
+    return `/en${href.replace(/^\/(?=[?#]|$)/, '')}`;
+}

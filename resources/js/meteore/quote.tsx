@@ -1,6 +1,8 @@
 import { ShoppingBag, Trash2, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { products, type Product } from './catalog';
+import { PageLink } from './page-link';
+import { PrivacyNotice } from './privacy';
 
 export type QuoteLine = {
     productId: number;
@@ -10,7 +12,11 @@ export type QuoteLine = {
 };
 
 const storageKey = 'meteore-quote';
-const packLabels = { bidons: 'Bidons', cartons: 'Cartons', futs: 'Fûts 210 L' };
+const packLabels = {
+    bidons: ['Bidons', 'Containers'],
+    cartons: ['Cartons', 'Cases'],
+    futs: ['Fûts 210 L', '210 L drums'],
+} as const;
 
 function findProduct(id: number) {
     return products.find((product) => product.id === id);
@@ -60,7 +66,9 @@ export function useQuote() {
                       ...previous,
                       {
                           productId: product.id,
-                          size: 5,
+                          size: product.sizes.includes(5)
+                              ? 5
+                              : product.sizes[0],
                           pack: 'bidons',
                           quantity: 1,
                       },
@@ -74,7 +82,15 @@ export function useQuote() {
 
 type QuoteProps = ReturnType<typeof useQuote>;
 
-export function Quote({ lines, setLines, open, setOpen }: QuoteProps) {
+export function Quote({
+    lines,
+    setLines,
+    open,
+    setOpen,
+    english = false,
+    hideTrigger = false,
+}: QuoteProps & { english?: boolean; hideTrigger?: boolean }) {
+    const t = (fr: string, en: string) => (english ? en : fr);
     const panel = useRef<HTMLDialogElement>(null);
     const [sending, setSending] = useState(false);
     const [status, setStatus] = useState('');
@@ -127,25 +143,36 @@ export function Quote({ lines, setLines, open, setOpen }: QuoteProps) {
                     lines,
                 }),
             });
-            const result = await response.json();
             if (!response.ok) {
-                throw new Error(
+                setError(true);
+                setStatus(
                     response.status === 422
-                        ? result.message
-                        : 'La demande n’a pas pu être enregistrée. Réessayez.',
+                        ? t(
+                              'Vérifiez vos coordonnées et les produits de votre devis.',
+                              'Check your contact details and the items in your quote.',
+                          )
+                        : t(
+                              'La demande n’a pas pu être enregistrée. Réessayez.',
+                              'Your request could not be saved. Try again.',
+                          ),
                 );
+                return;
             }
             form.reset();
             setLines([]);
-            setStatus('Votre demande de devis a été enregistrée.');
-        } catch (reason) {
+            setStatus(
+                t(
+                    'Votre demande de devis a été enregistrée.',
+                    'Your quote request was saved.',
+                ),
+            );
+        } catch {
             setError(true);
             setStatus(
-                reason instanceof Error && reason.message !== 'Failed to fetch'
-                    ? reason instanceof SyntaxError
-                        ? 'Le serveur est indisponible. Réessayez.'
-                        : reason.message
-                    : 'La connexion a été interrompue. Réessayez.',
+                t(
+                    'La connexion a été interrompue. Réessayez.',
+                    'The connection was interrupted. Try again.',
+                ),
             );
         } finally {
             setSending(false);
@@ -154,13 +181,16 @@ export function Quote({ lines, setLines, open, setOpen }: QuoteProps) {
 
     return (
         <>
-            <button
-                type="button"
-                className="button primary quote-trigger"
-                onClick={() => setOpen(true)}
-            >
-                <ShoppingBag size={16} /> Devis ({lines.length})
-            </button>
+            {!hideTrigger && (
+                <button
+                    type="button"
+                    className="button primary quote-trigger"
+                    onClick={() => setOpen(true)}
+                >
+                    <ShoppingBag size={16} aria-hidden /> {t('Devis', 'Quote')}{' '}
+                    ({lines.length})
+                </button>
+            )}
             <dialog
                 className="quote-panel"
                 ref={panel}
@@ -174,12 +204,14 @@ export function Quote({ lines, setLines, open, setOpen }: QuoteProps) {
                     <button
                         type="button"
                         className="close-quote"
-                        aria-label="Fermer le devis"
+                        aria-label={t('Fermer le devis', 'Close quote')}
                         onClick={() => setOpen(false)}
                     >
-                        <X size={16} />
+                        <X size={16} aria-hidden />
                     </button>
-                    <h2 id="quote-title">Demande de devis</h2>
+                    <h2 id="quote-title">
+                        {t('Demande de devis', 'Request a quote')}
+                    </h2>
                     {status && (
                         <p
                             role={error ? 'alert' : 'status'}
@@ -188,8 +220,17 @@ export function Quote({ lines, setLines, open, setOpen }: QuoteProps) {
                             {status}
                         </p>
                     )}
-                    {!lines.length && (
-                        <p className="quote-empty">Votre devis est vide.</p>
+                    {!lines.length && !status && (
+                        <p className="quote-empty">
+                            {t('Votre devis est vide.', 'Your quote is empty.')}{' '}
+                            <PageLink
+                                className="text-link"
+                                href="/produits#gamme"
+                                onClick={() => setOpen(false)}
+                            >
+                                {t('Voir le catalogue', 'Browse the catalogue')}
+                            </PageLink>
+                        </p>
                     )}
                     <form onSubmit={submit} hidden={!lines.length}>
                         <fieldset disabled={sending}>
@@ -203,7 +244,10 @@ export function Quote({ lines, setLines, open, setOpen }: QuoteProps) {
                                         <button
                                             type="button"
                                             className="remove-line"
-                                            aria-label={`Retirer ${product.name}`}
+                                            aria-label={t(
+                                                `Retirer ${product.name}`,
+                                                `Remove ${product.name}`,
+                                            )}
                                             onClick={() =>
                                                 setLines((previous) =>
                                                     previous.filter(
@@ -214,7 +258,7 @@ export function Quote({ lines, setLines, open, setOpen }: QuoteProps) {
                                                 )
                                             }
                                         >
-                                            <Trash2 size={15} />
+                                            <Trash2 size={15} aria-hidden />
                                         </button>
                                         <strong>{product.name}</strong>
                                         <p className="quote-grade">
@@ -240,7 +284,10 @@ export function Quote({ lines, setLines, open, setOpen }: QuoteProps) {
                                         </div>
                                         <div className="quote-amount">
                                             <select
-                                                aria-label={`Conditionnement de ${product.name}`}
+                                                aria-label={t(
+                                                    `Conditionnement de ${product.name}`,
+                                                    `Packaging for ${product.name}`,
+                                                )}
                                                 value={line.pack}
                                                 onChange={(event) =>
                                                     update(product.id, {
@@ -255,13 +302,22 @@ export function Quote({ lines, setLines, open, setOpen }: QuoteProps) {
                                                             key={value}
                                                             value={value}
                                                         >
-                                                            {label}
+                                                            {
+                                                                label[
+                                                                    english
+                                                                        ? 1
+                                                                        : 0
+                                                                ]
+                                                            }
                                                         </option>
                                                     ),
                                                 )}
                                             </select>
                                             <input
-                                                aria-label={`Quantité de ${product.name}`}
+                                                aria-label={t(
+                                                    `Quantité de ${product.name}`,
+                                                    `Quantity of ${product.name}`,
+                                                )}
                                                 type="number"
                                                 min="1"
                                                 max="10000"
@@ -277,35 +333,37 @@ export function Quote({ lines, setLines, open, setOpen }: QuoteProps) {
                                             />
                                         </div>
                                         <p className="quote-volume">
-                                            Volume : {volume(line)} L
+                                            {t('Volume', 'Volume')} ·{' '}
+                                            {volume(line)} L
                                         </p>
                                     </div>
                                 );
                             })}
                             <p className="quote-total">
-                                Volume total : <strong>{total} L</strong>
+                                {t('Volume total', 'Total volume')} ·{' '}
+                                <strong>{total} L</strong>
                             </p>
                             <div className="quote-fields">
                                 <input
                                     name="name"
-                                    placeholder="Nom complet"
-                                    aria-label="Nom complet"
+                                    placeholder={t('Nom complet', 'Full name')}
+                                    aria-label={t('Nom complet', 'Full name')}
                                     autoComplete="name"
                                     maxLength={150}
                                     required
                                 />
                                 <input
                                     name="company"
-                                    placeholder="Société"
-                                    aria-label="Société"
+                                    placeholder={t('Société', 'Company')}
+                                    aria-label={t('Société', 'Company')}
                                     autoComplete="organization"
                                     maxLength={150}
                                 />
                                 <input
                                     name="email"
                                     type="email"
-                                    placeholder="Email"
-                                    aria-label="Email"
+                                    placeholder={t('E-mail', 'Email')}
+                                    aria-label={t('E-mail', 'Email')}
                                     autoComplete="email"
                                     maxLength={254}
                                     required
@@ -313,30 +371,43 @@ export function Quote({ lines, setLines, open, setOpen }: QuoteProps) {
                                 <input
                                     name="phone"
                                     type="tel"
-                                    placeholder="Téléphone"
-                                    aria-label="Téléphone"
+                                    placeholder={t('Téléphone', 'Phone')}
+                                    aria-label={t('Téléphone', 'Phone')}
                                     autoComplete="tel"
                                     maxLength={50}
                                 />
                                 <input
                                     name="country"
-                                    placeholder="Pays de livraison"
-                                    aria-label="Pays de livraison"
+                                    placeholder={t(
+                                        'Pays de livraison',
+                                        'Delivery country',
+                                    )}
+                                    aria-label={t(
+                                        'Pays de livraison',
+                                        'Delivery country',
+                                    )}
                                     autoComplete="country-name"
                                     maxLength={100}
                                 />
                                 <textarea
                                     name="message"
-                                    placeholder="Message (optionnel)"
-                                    aria-label="Message (optionnel)"
+                                    placeholder={t(
+                                        'Message (facultatif)',
+                                        'Message (optional)',
+                                    )}
+                                    aria-label={t(
+                                        'Message (facultatif)',
+                                        'Message (optional)',
+                                    )}
                                     maxLength={5000}
                                     rows={2}
                                 />
                             </div>
+                            <PrivacyNotice english={english} />
                             <button type="submit" className="quote-submit">
                                 {sending
-                                    ? 'Envoi en cours…'
-                                    : 'Envoyer la demande'}
+                                    ? t('Envoi en cours…', 'Submitting…')
+                                    : t('Envoyer la demande', 'Submit request')}
                             </button>
                         </fieldset>
                     </form>

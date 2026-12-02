@@ -1,0 +1,164 @@
+[
+    {
+        "slug": "choisir-huile-moteur",
+        "fr": {
+            "title": "Comment choisir son huile moteur ?",
+            "intro": "Commencez par les exigences de votre moteur.",
+            "body": [
+                "Relevez la motorisation, l’année et le pays de commercialisation du véhicule. Le manuel peut indiquer plusieurs grades SAE selon les températures attendues.",
+                "Comparez le grade et les catégories de service demandées avec les caractéristiques de la référence. Si une homologation constructeur est exigée, vérifiez-en le justificatif avant l’achat.",
+                "Conservez la référence de l’huile utilisée avec vos documents d’entretien pour faciliter les appoints et la prochaine vidange."
+            ]
+        },
+        "en": {
+            "title": "How do I choose an engine oil?",
+            "intro": "Start with your engine’s requirements.",
+            "body": [
+                "Identify the engine, model year and vehicle market. The manual may specify several SAE grades for different temperature ranges.",
+                "Compare the grade and service categories with the product’s specifications. If manufacturer approval is required, check the approval documentation before buying.",
+                "Keep a record of the oil used with your maintenance documents to make top-ups and the next oil change easier."
+            ]
+        },
+        "source": "https://www.api.org/products-and-services/engine-oil/documents"
+    },
+    {
+        "slug": "huile-minerale-synthetique",
+        "fr": {
+            "title": "Huile minérale ou synthétique ?",
+            "intro": "La base d’une huile fait partie de sa formulation.",
+            "body": [
+                "Une huile moteur associe des huiles de base et des additifs. Les appellations minérale, semi-synthétique et synthétique donnent une indication sur la base utilisée.",
+                "Deux huiles de même grade peuvent répondre à des catégories de service différentes. Pour choisir, vérifiez l’ensemble des exigences du manuel et la fiche de la référence, en particulier lorsque le moteur dispose d’un système de post-traitement."
+            ]
+        },
+        "en": {
+            "title": "Mineral or synthetic oil?",
+            "intro": "The base oil is one part of the formulation.",
+            "body": [
+                "Engine oils combine base oils and additives. Mineral, semi-synthetic and synthetic describe the base oil used.",
+                "Two oils with the same grade can meet different service categories. Check every requirement in the manual against the product sheet, particularly for engines with aftertreatment systems."
+            ]
+        },
+        "source": "https://www.api.org/products-and-services/engine-oil/documents"
+    },
+    {
+        "slug": "lubrifiant-climat",
+        "fr": {
+            "title": "Quel lubrifiant selon le climat ?",
+            "intro": "Les conditions de démarrage et d’exploitation orientent le choix.",
+            "body": [
+                "Reportez-vous au tableau des températures du constructeur. La plage attendue sur l’ensemble du trajet et de la saison compte, y compris la température au démarrage.",
+                "Vérifiez si la poussière, les trajets courts ou les charges prolongées changent les exigences d’entretien. Gardez le grade et la spécification prescrits pour ces conditions."
+            ]
+        },
+        "en": {
+            "title": "Which lubricant suits my climate?",
+            "intro": "Consider starting and operating conditions.",
+            "body": [
+                "Use the manufacturer’s temperature chart. Account for the expected range across the trip and season, including the temperature at start-up.",
+                "Check whether dust, short journeys or sustained loads change maintenance requirements. Follow the grade and specification for those conditions."
+            ]
+        },
+        "source": "https://www.api.org/products-and-services/engine-oil/documents"
+    },
+    {
+        "slug": "quand-faire-vidange",
+        "fr": {
+            "title": "Quand prévoir une vidange ?",
+            "intro": "Suivez le calendrier d’entretien de votre véhicule.",
+            "body": [
+                "Consultez les échéances indiquées dans le manuel ou par l’indicateur d’entretien. Le délai peut être exprimé en distance, en durée ou en heures de service.",
+                "Vérifiez les dispositions prévues pour un usage intensif. Lors de l’entretien, consignez la date, le kilométrage ou le compteur horaire, le fluide et les filtres remplacés."
+            ]
+        },
+        "en": {
+            "title": "When should I change my oil?",
+            "intro": "Follow the maintenance schedule for your vehicle.",
+            "body": [
+                "Check the intervals in the manual or on the service indicator. Intervals may be expressed in distance, time or operating hours.",
+                "Check the maintenance schedule for severe use. At service, record the date, mileage or hour meter, the fluid and any filters replaced."
+            ]
+        },
+        "source": "https://www.api.org/products-and-services/engine-oil/documents"
+    },
+    {
+        "slug": "comprendre-grades-sae",
+        "fr": {
+            "title": "Comprendre les grades 5W-30, 10W-40 et 15W-40",
+            "intro": "Un grade SAE décrit la viscosité de l’huile.",
+            "body": [
+                "Dans un grade multigrade, la partie qui comporte le W caractérise les propriétés à basse température. Le second nombre correspond à une classe de viscosité à chaud.",
+                "Le grade SAE et la catégorie de service répondent à des questions différentes. Recherchez les deux dans le manuel et sur la fiche technique du produit."
+            ]
+        },
+        "en": {
+            "title": "Understanding 5W-30, 10W-40 and 15W-40 grades",
+            "intro": "An SAE grade describes an oil’s viscosity.",
+            "body": [
+                "In a multigrade oil, the W rating describes low-temperature properties. The second number refers to a viscosity class at operating temperatures.",
+                "The SAE grade and service category tell you different things. Check both in the equipment manual and the product data sheet."
+            ]
+        },
+        "source": "https://www.api.org/products-and-services/engine-oil/documents"
+    },
+    {
+        "slug": "reconnaitre-huile-contrefaite",
+        "fr": {
+            "title": "Comment vérifier l’origine d’un lubrifiant ?",
+            "intro": "Vérifiez le vendeur, l’emballage et la référence.",
+            "body": [
+                "Achetez auprès d’un point de vente identifié et conservez la facture. Vérifiez l’état de la bague d’inviolabilité, l’étiquette et le numéro de lot.",
+                "Si le bidon comporte un code MÉTÉORE, utilisez la page de vérification. En cas de doute, envoyez les photos et la référence du lot au service commercial avant utilisation. Si le bidon affiche un marquage de licence API, vous pouvez contrôler cette licence dans l’annuaire de l’API."
+            ]
+        },
+        "en": {
+            "title": "How can I check where a lubricant came from?",
+            "intro": "Check the seller, packaging and product details.",
+            "body": [
+                "Buy from an identifiable seller and keep the receipt. Inspect the tamper-evident seal, label and batch number.",
+                "If the container carries a MÉTÉORE code, use the verification page. When in doubt, send photos and the batch reference to the sales team before using the product. If the container carries an API licence mark, you can look up the licence in the API directory."
+            ]
+        },
+        "source": "https://www.api.org/products-and-services/engine-oil/eolcs-licensee-directory"
+    },
+    {
+        "slug": "maintenance-flotte",
+        "fr": {
+            "title": "Comment maîtriser les coûts de maintenance d’une flotte ?",
+            "intro": "Un suivi régulier aide à organiser les interventions.",
+            "body": [
+                "Dressez l’inventaire des véhicules, de leurs fluides prescrits et de leurs cycles de service. Planifiez les interventions autour des échéances et enregistrez leur coût ainsi que les immobilisations.",
+                "Pour les organes prioritaires, discutez d’un programme d’analyses d’huile avec votre service technique. L’historique des résultats aide à interpréter l’évolution de l’usure et de la contamination."
+            ]
+        },
+        "en": {
+            "title": "How can I manage fleet maintenance costs?",
+            "intro": "A consistent record helps you plan maintenance.",
+            "body": [
+                "Inventory the vehicles, specified fluids and operating cycles. Schedule work around due dates and record costs and downtime.",
+                "Discuss an oil analysis programme for critical components with your maintenance team. A history of results helps interpret changes in wear and contamination."
+            ]
+        },
+        "source": "https://www.cat.com/en_GB/support/maintenance/sos-services/take-sample.html"
+    },
+    {
+        "slug": "lubrifiant-equipement-minier",
+        "fr": {
+            "title": "Quel lubrifiant pour un équipement minier ?",
+            "intro": "Identifiez chaque circuit et ses propres exigences.",
+            "body": [
+                "Relevez le modèle, le circuit à lubrifier et sa spécification dans le manuel de maintenance. Moteur, hydraulique, transmission et engrenages peuvent nécessiter des fluides distincts.",
+                "Tenez compte de la charge, des températures, de la poussière et de l’humidité dans la gestion de la maintenance. Identifiez les points de prélèvement pour suivre les fluides des équipements critiques."
+            ]
+        },
+        "en": {
+            "title": "Which lubricant should I use for mining equipment?",
+            "intro": "Identify each system and its requirements.",
+            "body": [
+                "Find the model, system and fluid specification in the maintenance manual. Engines, hydraulics, transmissions and gears may require different fluids.",
+                "Account for loads, temperature, dust and moisture in maintenance planning. Identify sampling points to monitor fluids in critical equipment."
+            ]
+        },
+        "source": "https://www.cat.com/en_GB/support/maintenance/sos-services/take-sample.html"
+    }
+]

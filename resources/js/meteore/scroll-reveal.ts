@@ -13,14 +13,17 @@ export function useScrollReveal(
 
         const seen = new WeakSet<Element>();
         const pending = new Set<Element>();
-        const observer = new IntersectionObserver((entries) => {
-            for (const { target, isIntersecting } of entries) {
-                if (!isIntersecting || !pending.delete(target)) continue;
-                seen.add(target);
-                observer.unobserve(target);
-                target.setAttribute('data-reveal-state', 'visible');
-            }
-        });
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const { target, isIntersecting } of entries) {
+                    if (!isIntersecting || !pending.delete(target)) continue;
+                    seen.add(target);
+                    observer.unobserve(target);
+                    target.setAttribute('data-reveal-state', 'visible');
+                }
+            },
+            { rootMargin: '0px 0px -32px 0px' },
+        );
 
         function observe(elements: Iterable<Element>) {
             // Leave anything already reached visible, including deep links.
@@ -28,7 +31,10 @@ export function useScrollReveal(
                 (element) => !seen.has(element) && !pending.has(element),
             );
             const offscreen = candidates.filter((element) => {
-                if (element.getBoundingClientRect().top >= window.innerHeight)
+                if (
+                    element.getBoundingClientRect().top >=
+                    window.innerHeight - 32
+                )
                     return true;
                 seen.add(element);
                 return false;

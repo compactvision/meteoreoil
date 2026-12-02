@@ -1,76 +1,61 @@
+import { usePage } from '@inertiajs/react';
+import { ArrowUpRight, Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { localizedHref, navigation } from './navigation';
 import { PageLink } from './page-link';
-import { ChevronDown, Search, X } from 'lucide-react';
-import {
-    useEffect,
-    useRef,
-    useState,
-    type CSSProperties,
-    type FormEvent,
-} from 'react';
-import { navigation, presentationLinks } from './navigation';
-
-const desktopLinks = navigation.filter(([href]) => href !== '/contact');
 
 function Brand() {
     return (
-        <PageLink className="brand" href="/">
+        <PageLink className="brand" href="/" aria-label="MÉTÉORE">
             <img
                 src="/meteore/logo.png"
-                alt="Logo MÉTÉORE"
+                alt="MÉTÉORE"
                 width="3188"
                 height="1262"
             />
-            <span className="branding">
-                <strong>by Obcito energies</strong>
-                <span>Lubrifiant, additif & fluides</span>
-            </span>
+            <span className="brand-endorsement">BY OBCITO ÉNERGIES</span>
         </PageLink>
     );
 }
 
 export function Header({
+    english,
     currentPath,
     onSearch,
 }: {
+    english: boolean;
     currentPath: string;
     onSearch: (value: string) => void;
 }) {
+    const { url } = usePage();
     const [searchOpen, setSearchOpen] = useState(false);
-    const [presentationOpen, setPresentationOpen] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
-    const [mobilePresentationOpen, setMobilePresentationOpen] = useState(false);
     const [draft, setDraft] = useState('');
-    const mobileMenu = useRef<HTMLDialogElement>(null);
-    const closeMenuButton = useRef<HTMLButtonElement>(null);
+    const menu = useRef<HTMLDialogElement>(null);
     const searchButton = useRef<HTMLButtonElement>(null);
-    const presentationButton = useRef<HTMLButtonElement>(null);
+    const searchInput = useRef<HTMLInputElement>(null);
+    const current =
+        url
+            .replace(/^https?:\/\/[^/]+/, '')
+            .replace(/^\/en(?=\/|[?#]|$)/, '') || '/';
+    const alternate = english
+        ? current.startsWith('/')
+            ? current
+            : `/${current}`
+        : localizedHref(current, true);
 
     useEffect(() => {
-        const desktop = matchMedia('(min-width: 1240px)');
-        const closeOnDesktop = (event: MediaQueryListEvent) => {
-            if (event.matches && mobileMenu.current?.open)
-                mobileMenu.current.close();
-        };
+        const desktop = matchMedia('(min-width: 1024px)');
+        function closeOnDesktop(event: MediaQueryListEvent) {
+            if (event.matches) menu.current?.close();
+        }
         desktop.addEventListener('change', closeOnDesktop);
         return () => desktop.removeEventListener('change', closeOnDesktop);
     }, []);
 
-    function openMenu() {
-        setSearchOpen(false);
-        setPresentationOpen(false);
-        mobileMenu.current?.showModal();
-        closeMenuButton.current?.focus();
-        setMobileOpen(true);
-    }
-
-    function closeMenu() {
-        mobileMenu.current?.close();
-    }
-
-    function closeSearch() {
-        setSearchOpen(false);
-        searchButton.current?.focus();
-    }
+    useEffect(() => {
+        if (searchOpen) searchInput.current?.focus();
+    }, [searchOpen]);
 
     function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -78,283 +63,191 @@ export function Header({
         onSearch(draft.trim());
     }
 
+    function links() {
+        return navigation.map(([href, fr, en]) => (
+            <PageLink
+                key={href}
+                className="nav-link"
+                href={href}
+                aria-current={
+                    currentPath === href ||
+                    (href !== '/' && currentPath.startsWith(`${href}/`))
+                        ? 'page'
+                        : undefined
+                }
+                onClick={() => menu.current?.close()}
+            >
+                {english ? en : fr}
+            </PageLink>
+        ));
+    }
+
     return (
-        <header className="site-header">
+        <header className="site-header commercial-header">
             <div className="site-width header-row">
                 <Brand />
-                <nav aria-label="Navigation principale" className="desktop-nav">
-                    {desktopLinks.map(([href, label]) =>
-                        href === '/presentation' ? (
-                            <div
-                                className="nav-dropdown"
-                                key={href}
-                                onBlur={(event) => {
-                                    if (
-                                        !event.currentTarget.contains(
-                                            event.relatedTarget,
-                                        )
-                                    )
-                                        setPresentationOpen(false);
-                                }}
-                                onKeyDown={(event) => {
-                                    if (
-                                        event.key === 'Escape' &&
-                                        presentationOpen
-                                    ) {
-                                        event.stopPropagation();
-                                        setPresentationOpen(false);
-                                        presentationButton.current?.focus();
-                                    }
-                                }}
-                            >
-                                <PageLink
-                                    className="nav-link"
-                                    href={href}
-                                    prefetch
-                                    aria-current={
-                                        currentPath === href
-                                            ? 'page'
-                                            : undefined
-                                    }
-                                >
-                                    {label}
-                                </PageLink>
-                                <button
-                                    ref={presentationButton}
-                                    type="button"
-                                    className="nav-caret"
-                                    aria-label="Sections de présentation"
-                                    aria-expanded={presentationOpen}
-                                    aria-controls="presentation-menu"
-                                    onClick={() => {
-                                        setPresentationOpen(!presentationOpen);
-                                        setSearchOpen(false);
-                                    }}
-                                >
-                                    <ChevronDown size={15} aria-hidden />
-                                </button>
-                                <div
-                                    className="nav-flyout"
-                                    id="presentation-menu"
-                                    inert={!presentationOpen}
-                                    data-open={presentationOpen}
-                                >
-                                    {presentationLinks.map(
-                                        ([id, , section]) => (
-                                            <PageLink
-                                                key={id}
-                                                href={`/presentation#${id}`}
-                                                onClick={() =>
-                                                    setPresentationOpen(false)
-                                                }
-                                            >
-                                                {section}
-                                            </PageLink>
-                                        ),
-                                    )}
-                                </div>
-                            </div>
-                        ) : (
-                            <PageLink
-                                className="nav-link"
-                                key={href}
-                                href={href}
-                                prefetch
-                                aria-current={
-                                    currentPath === href ? 'page' : undefined
-                                }
-                            >
-                                {label}
-                            </PageLink>
-                        ),
-                    )}
+                <nav
+                    className="desktop-nav"
+                    aria-label={
+                        english ? 'Main navigation' : 'Navigation principale'
+                    }
+                >
+                    {links()}
                 </nav>
                 <div className="header-actions">
+                    <PageLink
+                        className="header-language"
+                        href={alternate}
+                        localized={false}
+                        aria-label={
+                            english
+                                ? 'Afficher en français'
+                                : 'Switch to English'
+                        }
+                    >
+                        {english ? 'FR' : 'EN'}
+                    </PageLink>
                     <button
                         ref={searchButton}
-                        type="button"
                         className="icon-button search-toggle"
+                        type="button"
                         aria-label={
-                            searchOpen
-                                ? 'Fermer la recherche'
+                            english
+                                ? 'Search products'
                                 : 'Rechercher un produit'
                         }
                         aria-expanded={searchOpen}
-                        onClick={() => {
-                            setSearchOpen(!searchOpen);
-                            setPresentationOpen(false);
-                        }}
+                        aria-controls="site-search"
+                        onClick={() => setSearchOpen(!searchOpen)}
                     >
                         {searchOpen ? (
-                            <X size={19} aria-hidden />
+                            <X size={18} aria-hidden />
                         ) : (
-                            <Search size={19} aria-hidden />
+                            <Search size={18} aria-hidden />
                         )}
                     </button>
-                    <PageLink
-                        className="button primary header-contact"
-                        href="/contact"
-                        prefetch
-                        aria-current={
-                            currentPath === '/contact' ? 'page' : undefined
-                        }
-                    >
-                        Contact
-                    </PageLink>
                     <button
-                        type="button"
                         className="icon-button mobile-toggle"
-                        aria-label="Ouvrir le menu"
+                        type="button"
+                        aria-label={english ? 'Open menu' : 'Ouvrir le menu'}
                         aria-expanded={mobileOpen}
                         aria-controls="mobile-menu"
                         aria-haspopup="dialog"
-                        onClick={openMenu}
+                        onClick={() => {
+                            setSearchOpen(false);
+                            menu.current?.showModal();
+                            setMobileOpen(true);
+                        }}
                     >
-                        <span className="burger-lines" aria-hidden>
-                            <i />
-                            <i />
-                        </span>
+                        <Menu size={20} aria-hidden />
                     </button>
+                </div>
+                <div className="header-commerce">
+                    <PageLink
+                        className="header-partner"
+                        href="/devenir-distributeur"
+                    >
+                        {english
+                            ? 'Become a distributor'
+                            : 'Devenir distributeur'}
+                        <ArrowUpRight size={14} aria-hidden />
+                    </PageLink>
+                    <PageLink
+                        className="button primary header-shop"
+                        href="/boutique"
+                    >
+                        <ShoppingBag size={15} aria-hidden />
+                        {english ? 'Shop online' : 'Acheter en ligne'}
+                    </PageLink>
                 </div>
             </div>
             {searchOpen && (
                 <form
+                    id="site-search"
                     className="site-width search-row"
-                    onSubmit={submit}
                     role="search"
+                    onSubmit={submit}
                     onKeyDown={(event) => {
-                        if (event.key === 'Escape') closeSearch();
+                        if (event.key === 'Escape') {
+                            setSearchOpen(false);
+                            searchButton.current?.focus();
+                        }
                     }}
                 >
                     <Search
-                        size={19}
+                        size={18}
                         aria-hidden
                         className="search-field-icon"
                     />
                     <input
-                        autoFocus
+                        ref={searchInput}
                         value={draft}
                         onChange={(event) => setDraft(event.target.value)}
-                        placeholder="Rechercher une viscosité, une norme…"
-                        aria-label="Rechercher une viscosité, une norme…"
+                        placeholder={
+                            english
+                                ? 'Viscosity, standard, product…'
+                                : 'Viscosité, norme, produit…'
+                        }
+                        aria-label={
+                            english
+                                ? 'Search the catalogue'
+                                : 'Rechercher dans le catalogue'
+                        }
                     />
-                    <button
-                        className="button primary"
-                        type="submit"
-                        aria-label="Lancer la recherche"
-                    >
-                        Rechercher
+                    <button className="button primary" type="submit">
+                        {english ? 'Search' : 'Rechercher'}
                     </button>
                 </form>
             )}
             <dialog
-                className="mobile-menu"
                 id="mobile-menu"
-                ref={mobileMenu}
-                aria-label="Menu principal"
-                onClose={() => {
-                    setMobileOpen(false);
-                    setMobilePresentationOpen(false);
-                }}
+                className="mobile-menu"
+                ref={menu}
+                aria-label={english ? 'Main menu' : 'Menu principal'}
+                onClose={() => setMobileOpen(false)}
             >
                 <div className="mobile-menu-layout">
                     <div className="mobile-menu-bar">
                         <div className="site-width header-row">
                             <Brand />
                             <button
-                                ref={closeMenuButton}
                                 type="button"
                                 className="icon-button menu-close"
-                                aria-label="Fermer le menu"
-                                onClick={closeMenu}
+                                aria-label={
+                                    english ? 'Close menu' : 'Fermer le menu'
+                                }
+                                onClick={() => menu.current?.close()}
                             >
-                                <X size={21} strokeWidth={1.6} aria-hidden />
+                                <X size={21} aria-hidden />
                             </button>
                         </div>
                     </div>
                     <div className="site-width mobile-menu-content">
                         <nav
                             className="mobile-menu-links"
-                            aria-label="Navigation mobile"
+                            aria-label={
+                                english
+                                    ? 'Mobile navigation'
+                                    : 'Navigation mobile'
+                            }
                         >
-                            {navigation.map(([href, label], index) => (
-                                <div
-                                    key={href}
-                                    className="mobile-menu-item"
-                                    style={
-                                        {
-                                            '--menu-index': index,
-                                        } as CSSProperties
-                                    }
-                                >
-                                    <div className="mobile-menu-link-row">
-                                        <PageLink
-                                            href={href}
-                                            aria-current={
-                                                currentPath === href
-                                                    ? 'page'
-                                                    : undefined
-                                            }
-                                        >
-                                            {label}
-                                        </PageLink>
-                                        {href === '/presentation' && (
-                                            <button
-                                                className="mobile-submenu-toggle"
-                                                type="button"
-                                                aria-label="Sections de présentation"
-                                                aria-expanded={
-                                                    mobilePresentationOpen
-                                                }
-                                                aria-controls="mobile-presentation-menu"
-                                                onClick={() =>
-                                                    setMobilePresentationOpen(
-                                                        !mobilePresentationOpen,
-                                                    )
-                                                }
-                                            >
-                                                <ChevronDown
-                                                    size={21}
-                                                    aria-hidden
-                                                />
-                                            </button>
-                                        )}
-                                    </div>
-                                    {href === '/presentation' && (
-                                        <div
-                                            className="mobile-submenu"
-                                            id="mobile-presentation-menu"
-                                            data-open={mobilePresentationOpen}
-                                            inert={!mobilePresentationOpen}
-                                        >
-                                            <div>
-                                                {presentationLinks.map(
-                                                    ([id, , section]) => (
-                                                        <PageLink
-                                                            key={id}
-                                                            href={`/presentation#${id}`}
-                                                            onClick={
-                                                                currentPath ===
-                                                                '/presentation'
-                                                                    ? closeMenu
-                                                                    : undefined
-                                                            }
-                                                        >
-                                                            {section}
-                                                        </PageLink>
-                                                    ),
-                                                )}
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-                            ))}
+                            {links()}
                         </nav>
                         <div className="mobile-menu-footer">
-                            <a href="mailto:info@obcito-energies.com">
-                                info@obcito-energies.com
-                            </a>
-                            <span>Kinshasa · Paris</span>
+                            <PageLink
+                                href="/boutique"
+                                onClick={() => menu.current?.close()}
+                            >
+                                {english ? 'Shop online' : 'Acheter en ligne'}
+                            </PageLink>
+                            <PageLink
+                                href="/devenir-distributeur"
+                                onClick={() => menu.current?.close()}
+                            >
+                                {english
+                                    ? 'Become a distributor'
+                                    : 'Devenir distributeur'}
+                            </PageLink>
                         </div>
                     </div>
                 </div>

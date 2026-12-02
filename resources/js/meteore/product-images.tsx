@@ -4,7 +4,27 @@ import type { Product } from './catalog';
 
 const photoUrl = (filename: string) => `/meteore/produits/${filename}.webp`;
 
-export function ProductImages({ product }: { product: Product }) {
+function photoCaption(caption: string, english: boolean) {
+    if (!english) return caption;
+    return caption
+        .replace(
+            'Bidon de 5 L · visuel d’illustration',
+            '5 L container · illustration',
+        )
+        .replace('recto', 'front')
+        .replace('verso', 'back')
+        .replace('autre étiquette', 'alternative label');
+}
+
+export function ProductImages({
+    product,
+    english = false,
+    featured = false,
+}: {
+    product: Product;
+    english?: boolean;
+    featured?: boolean;
+}) {
     const [selected, setSelected] = useState(0);
     const preview = useRef<HTMLDialogElement>(null);
     const opener = useRef<HTMLButtonElement>(null);
@@ -16,9 +36,29 @@ export function ProductImages({ product }: { product: Product }) {
 
     const photos = product.photos;
     const count = photos.length;
-    const [filename, caption] = photos[selected];
+    const [filename, photoLabel] = photos[selected];
+    const caption = photoCaption(photoLabel, english);
     const src = photoUrl(filename);
     const alt = `${product.name}, ${caption}`;
+    const copy = english
+        ? {
+              enlarge: 'Enlarge photo of',
+              gallery: 'Photos of',
+              show: 'Show',
+              close: 'Close photo',
+              previous: 'Previous photo',
+              next: 'Next photo',
+              swipe: 'Swipe to change view',
+          }
+        : {
+              enlarge: 'Agrandir la photo de',
+              gallery: 'Photos de',
+              show: 'Afficher',
+              close: 'Fermer la photo',
+              previous: 'Photo précédente',
+              next: 'Photo suivante',
+              swipe: 'Balayer pour changer de vue',
+          };
 
     function changeView(step: number) {
         setSelected((previous) => (previous + count + step) % count);
@@ -54,14 +94,20 @@ export function ProductImages({ product }: { product: Product }) {
                 ref={opener}
                 type="button"
                 className="product-photo product-photo-opener"
-                aria-label={`Agrandir la photo de ${product.name}`}
+                aria-label={`${copy.enlarge} ${product.name}`}
                 aria-haspopup="dialog"
                 onClick={() => {
                     preview.current?.showModal();
                     closeButton.current?.focus();
                 }}
             >
-                <img key={src} src={src} alt={alt} loading="lazy" />
+                <img
+                    key={src}
+                    src={src}
+                    alt={alt}
+                    loading={featured ? 'eager' : 'lazy'}
+                    fetchPriority={featured && selected === 0 ? 'high' : 'auto'}
+                />
                 <span className="product-photo-expand" aria-hidden>
                     <Maximize2 size={17} strokeWidth={1.7} />
                 </span>
@@ -73,16 +119,16 @@ export function ProductImages({ product }: { product: Product }) {
                 <div
                     className="product-thumbnails"
                     role="group"
-                    aria-label={`Photos de ${product.name}`}
+                    aria-label={`${copy.gallery} ${product.name}`}
                 >
                     {photos.map(([file, label], index) => (
                         <button
                             type="button"
                             key={file}
                             onClick={() => setSelected(index)}
-                            aria-label={`Afficher ${label}`}
+                            aria-label={`${copy.show} ${photoCaption(label, english)}`}
                             aria-pressed={selected === index}
-                            title={label}
+                            title={photoCaption(label, english)}
                         >
                             <img src={photoUrl(file)} alt="" loading="lazy" />
                         </button>
@@ -110,7 +156,7 @@ export function ProductImages({ product }: { product: Product }) {
                         ref={closeButton}
                         type="button"
                         className="product-lightbox-button"
-                        aria-label="Fermer la photo"
+                        aria-label={copy.close}
                         onClick={() => preview.current?.close()}
                     >
                         <X size={22} aria-hidden />
@@ -137,7 +183,7 @@ export function ProductImages({ product }: { product: Product }) {
                         <button
                             className="product-lightbox-button"
                             type="button"
-                            aria-label="Photo précédente"
+                            aria-label={copy.previous}
                             onClick={() => changeView(-1)}
                         >
                             <ChevronLeft size={23} aria-hidden />
@@ -155,14 +201,12 @@ export function ProductImages({ product }: { product: Product }) {
                         <button
                             className="product-lightbox-button"
                             type="button"
-                            aria-label="Photo suivante"
+                            aria-label={copy.next}
                             onClick={() => changeView(1)}
                         >
                             <ChevronRight size={23} aria-hidden />
                         </button>
-                        <p className="product-lightbox-hint">
-                            Balayer pour changer de vue
-                        </p>
+                        <p className="product-lightbox-hint">{copy.swipe}</p>
                     </div>
                 )}
             </dialog>

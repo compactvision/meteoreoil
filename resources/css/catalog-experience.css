@@ -1,0 +1,211 @@
+.catalog-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: clamp(22px, 4vw, 48px);
+}
+
+.product-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 6vw, 82px);
+}
+
+.premium-site .product-detail .product-photo {
+    aspect-ratio: 1.15;
+    background: #fff;
+}
+
+.product-detail .product-thumbnails {
+    grid-auto-columns: minmax(0, 82px);
+}
+
+.product-detail .product-thumbnails button {
+    height: 64px;
+}
+
+.premium-site .product-detail h1 {
+    margin-top: 12px;
+    font-size: clamp(2.7rem, 6vw, 5.75rem);
+    line-height: 0.98;
+    overflow-wrap: anywhere;
+}
+
+.product-detail-facts {
+    margin-block: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.product-detail-facts > div {
+    display: grid;
+    grid-template-columns: minmax(8rem, 0.75fr) minmax(0, 1fr);
+    gap: 8px 18px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.product-detail-facts dt {
+    color: var(--muted);
+}
+
+.product-detail-facts dd {
+    font-weight: 600;
+}
+
+.product-detail-facts small {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.product-detail-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.product-detail-sizes li {
+    padding: 1px 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.product-detail-note {
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.product-market-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 16px;
+}
+
+.product-detail-documentation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px clamp(24px, 6vw, 82px);
+    margin-top: clamp(32px, 7vw, 88px);
+    padding-block: 22px;
+    border-block: 1px solid var(--line);
+}
+
+.premium-site .product-detail-documentation h2 {
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.product-detail-documentation li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 14px;
+    padding-block: 8px;
+}
+
+.product-detail-documentation li > svg {
+    color: var(--brand-blue);
+}
+
+.finder-section {
+    background: #edf2fa;
+}
+
+.finder-panel {
+    padding: clamp(18px, 5vw, 56px);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.premium-site .finder-panel h1 {
+    font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+    line-height: 1;
+}
+
+.finder-form {
+    margin-top: clamp(20px, 3vw, 32px);
+}
+
+.finder-fields {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 16px;
+}
+
+.finder-fields label {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.finder-fields :is(input, select) {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.finder-form .button {
+    margin-top: 18px;
+}
+
+.finder-result {
+    margin-top: 24px;
+    padding: 18px;
+    border-left: 3px solid var(--brand-blue);
+    background: #f1f5fc;
+}
+
+.finder-result :is(h3, p, ul) {
+    margin-bottom: 12px;
+}
+
+.finder-result ul {
+    display: grid;
+    gap: 5px;
+    padding-inline-start: 20px;
+    list-style: disc;
+}
+
+.finder-result .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+@media (max-width: 920px) {
+    .finder-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .product-detail-grid,
+    .product-detail-documentation {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .finder-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .product-detail-facts > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
