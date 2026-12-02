@@ -8,6 +8,7 @@ import {
     type CSSProperties,
 } from 'react';
 import { AdvicePage, AdviceSection } from '../meteore/advice';
+import { ApplicationShowcase } from '../meteore/application-showcase';
 import {
     englishFilters,
     filters,
@@ -340,10 +341,11 @@ function Home({ english }: { english: boolean }) {
     return (
         <main>
             <Hero english={english} />
+            <ApplicationShowcase english={english} />
             <Benefits english={english} />
             <section
                 className="site-width categories"
-                id="solutions"
+                id="gammes"
                 aria-labelledby="usage-title"
             >
                 <div className="section-heading" data-reveal="heading">
@@ -363,7 +365,7 @@ function Home({ english }: { english: boolean }) {
                                 key={image}
                                 href={`/produits?famille=${index + 1}#gamme`}
                                 className="category"
-                                data-reveal="rise"
+                                data-reveal="depth"
                             >
                                 <span className="category-photo">
                                     <img src={image} alt="" loading="lazy" />

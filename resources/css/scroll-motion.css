@@ -45,17 +45,29 @@
 
 @media (prefers-reduced-motion: no-preference) {
     [data-reveal] {
-        --reveal-distance: clamp(15px, 3.5vw, 46px);
+        --reveal-distance: clamp(14px, 3.5vw, 42px);
         --reveal-direction: 0 var(--reveal-distance);
         --reveal-delay: 0ms;
+        --reveal-pitch: 5deg;
+        --reveal-yaw: 0deg;
+        --reveal-depth: -20px;
+        transform-origin: center bottom;
     }
 
     [data-reveal='left'] {
         --reveal-direction: calc(-1 * var(--reveal-distance)) 0;
+        --reveal-yaw: -8deg;
     }
 
     [data-reveal='right'] {
         --reveal-direction: var(--reveal-distance) 0;
+        --reveal-yaw: 8deg;
+    }
+
+    [data-reveal='depth'] {
+        --reveal-pitch: 10deg;
+        --reveal-yaw: -13deg;
+        --reveal-depth: -70px;
     }
 
     [data-reveal-state='pending']:not(:focus-within):not(:target) {
@@ -63,16 +75,17 @@
     }
 
     [data-reveal-state='visible']:not(:focus-within) {
-        animation: scroll-reveal 680ms var(--ease-out) var(--reveal-delay)
+        animation: scroll-reveal 630ms var(--ease-out) var(--reveal-delay)
             backwards;
     }
 
     [data-reveal='media'][data-reveal-state='visible']:not(:focus-within) {
-        animation: scroll-media 850ms var(--ease-out) var(--reveal-delay)
+        animation: scroll-media 780ms var(--ease-out) var(--reveal-delay)
             backwards;
     }
 
     [data-reveal='heading'] {
+        --reveal-pitch: 2deg;
         position: relative;
     }
 
@@ -91,20 +104,24 @@
     }
 
     [data-reveal-group] > [data-reveal]:nth-child(even) {
-        --reveal-delay: 75ms;
+        --reveal-delay: 45ms;
+    }
+
+    [data-reveal-group] > [data-reveal='depth']:nth-child(even) {
+        --reveal-yaw: 13deg;
     }
 
     @media (min-width: 768px) {
         [data-reveal-group] > [data-reveal]:nth-child(5n + 3) {
-            --reveal-delay: 120ms;
+            --reveal-delay: 75ms;
         }
 
         [data-reveal-group] > [data-reveal]:nth-child(5n + 4) {
-            --reveal-delay: 165ms;
+            --reveal-delay: 105ms;
         }
 
         [data-reveal-group] > [data-reveal]:nth-child(5n + 5) {
-            --reveal-delay: 210ms;
+            --reveal-delay: 135ms;
         }
     }
 
@@ -191,15 +208,17 @@
     from {
         opacity: 0;
         translate: var(--reveal-direction, 0 22px);
+        transform: perspective(950px) translateZ(var(--reveal-depth, 0px))
+            rotateX(var(--reveal-pitch, 0deg)) rotateY(var(--reveal-yaw, 0deg));
     }
 }
 
 @keyframes scroll-media {
     from {
         opacity: 0;
-        clip-path: inset(0 12% 10% 0 round 6px);
+        clip-path: inset(0 18% 11% 0 round 8px);
         translate: 0 26px;
-        scale: 0.98;
+        transform: perspective(1050px) translateZ(-48px) rotateX(6deg);
     }
 
     to {

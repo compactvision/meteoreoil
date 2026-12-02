@@ -3,6 +3,9 @@ import { useEffect, useRef } from 'react';
 import '../../css/hero-motion.css';
 import { PageLink } from './page-link';
 
+const clamp = (value: number, min: number, max: number) =>
+    Math.max(min, Math.min(value, max));
+
 export function Hero({ english }: { english: boolean }) {
     const hero = useRef<HTMLElement>(null);
     const title = english
@@ -13,41 +16,80 @@ export function Hero({ english }: { english: boolean }) {
         const scene = hero.current;
         if (!scene) return;
 
-        const canTilt = matchMedia(
-            '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
-        );
+        const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+        const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+        let pointer: { x: number; y: number } | undefined;
         let frame = 0;
 
-        function tilt(event: PointerEvent) {
-            if (!scene || !canTilt.matches || event.pointerType !== 'mouse')
+        function draw() {
+            frame = 0;
+            if (!scene || !motion.matches) return;
+
+            const { left, top, width, height } = scene.getBoundingClientRect();
+            const progress = clamp(-top / height, 0, 1);
+            const x = pointer
+                ? clamp(((pointer.x - left) / width - 0.5) * 2, -1, 1)
+                : 0;
+            const y = pointer
+                ? clamp(((pointer.y - top) / height - 0.5) * 2, -1, 1)
+                : 0;
+
+            scene.style.setProperty('--hero-scroll', progress.toFixed(3));
+            scene.style.setProperty('--hero-pointer-x', x.toFixed(3));
+            scene.style.setProperty('--hero-pointer-y', y.toFixed(3));
+        }
+
+        function scheduleDraw() {
+            if (motion.matches && !frame) frame = requestAnimationFrame(draw);
+        }
+
+        function move(event: PointerEvent) {
+            if (
+                !motion.matches ||
+                !finePointer.matches ||
+                event.pointerType !== 'mouse'
+            )
                 return;
-
-            cancelAnimationFrame(frame);
-            frame = requestAnimationFrame(() => {
-                const { left, top, width, height } =
-                    scene.getBoundingClientRect();
-                const x = ((event.clientX - left) / width - 0.5) * 2;
-                const y = ((event.clientY - top) / height - 0.5) * 2;
-                scene.style.setProperty('--hero-pointer-x', x.toFixed(3));
-                scene.style.setProperty('--hero-pointer-y', y.toFixed(3));
-            });
+            pointer = { x: event.clientX, y: event.clientY };
+            scheduleDraw();
         }
 
-        function reset() {
-            cancelAnimationFrame(frame);
-            scene?.style.removeProperty('--hero-pointer-x');
-            scene?.style.removeProperty('--hero-pointer-y');
+        function resetPointer() {
+            pointer = undefined;
+            scheduleDraw();
         }
 
-        scene.addEventListener('pointermove', tilt, { passive: true });
-        scene.addEventListener('pointerleave', reset);
-        canTilt.addEventListener('change', reset);
+        function syncMotion() {
+            if (!scene) return;
+            pointer = undefined;
+            if (motion.matches) {
+                scheduleDraw();
+                return;
+            }
+
+            cancelAnimationFrame(frame);
+            frame = 0;
+            scene.style.removeProperty('--hero-scroll');
+            scene.style.removeProperty('--hero-pointer-x');
+            scene.style.removeProperty('--hero-pointer-y');
+        }
+
+        scene.addEventListener('pointermove', move, { passive: true });
+        scene.addEventListener('pointerleave', resetPointer);
+        window.addEventListener('scroll', scheduleDraw, { passive: true });
+        window.addEventListener('resize', scheduleDraw);
+        motion.addEventListener('change', syncMotion);
+        finePointer.addEventListener('change', resetPointer);
+        syncMotion();
 
         return () => {
-            scene.removeEventListener('pointermove', tilt);
-            scene.removeEventListener('pointerleave', reset);
-            canTilt.removeEventListener('change', reset);
-            reset();
+            cancelAnimationFrame(frame);
+            scene.removeEventListener('pointermove', move);
+            scene.removeEventListener('pointerleave', resetPointer);
+            window.removeEventListener('scroll', scheduleDraw);
+            window.removeEventListener('resize', scheduleDraw);
+            motion.removeEventListener('change', syncMotion);
+            finePointer.removeEventListener('change', resetPointer);
         };
     }, []);
 
@@ -58,17 +100,15 @@ export function Hero({ english }: { english: boolean }) {
             aria-labelledby="hero-title"
         >
             <div className="hero-visual" aria-hidden="true">
-                <div className="hero-background-drift">
-                    <div className="hero-background-depth">
-                        <img
-                            className="hero-image"
-                            src="/meteore/turbo-hero.webp"
-                            alt=""
-                            width="1536"
-                            height="1024"
-                            fetchPriority="high"
-                        />
-                    </div>
+                <div className="hero-background-depth">
+                    <img
+                        className="hero-image"
+                        src="/meteore/turbo-hero.webp"
+                        alt=""
+                        width="1536"
+                        height="1024"
+                        fetchPriority="high"
+                    />
                 </div>
             </div>
             <div className="site-width hero-layout">
@@ -113,48 +153,49 @@ export function Hero({ english }: { english: boolean }) {
                     </div>
                 </div>
                 <div className="hero-stage">
-                    <div className="hero-stage-drift">
-                        <div className="hero-stage-depth">
-                            <div className="hero-dial" aria-hidden="true" />
-                            <div className="hero-packshot-entrance">
-                                <figure className="hero-product hero-packshot">
-                                    <div className="hero-packshot-image">
-                                        <img
-                                            src="/meteore/produits/sae40-5l-recto.webp"
-                                            alt={
-                                                english
-                                                    ? 'MÉTÉORE SAE 40 oil can'
-                                                    : 'Bidon d’huile MÉTÉORE SAE 40'
-                                            }
-                                            width="678"
-                                            height="960"
-                                        />
-                                    </div>
-                                    <figcaption>
-                                        <PageLink
-                                            className="hero-product-link"
-                                            href="/produits/sae-40"
-                                        >
-                                            MÉTÉORE SAE 40
-                                            <span>
-                                                5 L{' '}
-                                                <ArrowUpRight
-                                                    size={16}
-                                                    aria-hidden
-                                                />
-                                            </span>
-                                        </PageLink>
-                                    </figcaption>
-                                </figure>
-                            </div>
+                    <div className="hero-stage-camera">
+                        <div className="hero-orbit" aria-hidden="true">
+                            <span className="hero-orbit-line hero-orbit-line-outer" />
+                            <span className="hero-orbit-line hero-orbit-line-inner" />
                         </div>
+                        <div className="hero-pedestal" aria-hidden="true" />
+                        <figure className="hero-product">
+                            <div className="hero-product-projection">
+                                <div className="hero-product-body">
+                                    <img
+                                        src="/meteore/produits/sae40-5l-recto.webp"
+                                        alt={
+                                            english
+                                                ? 'MÉTÉORE SAE 40 oil can'
+                                                : 'Bidon d’huile MÉTÉORE SAE 40'
+                                        }
+                                        width="678"
+                                        height="960"
+                                    />
+                                </div>
+                            </div>
+                            <figcaption>
+                                <PageLink
+                                    className="hero-product-link"
+                                    href="/produits/sae-40"
+                                >
+                                    MÉTÉORE SAE 40
+                                    <span className="hero-product-size">
+                                        5 L
+                                    </span>
+                                    <ArrowUpRight size={14} aria-hidden />
+                                </PageLink>
+                            </figcaption>
+                        </figure>
                     </div>
                 </div>
                 <a className="hero-scroll-link" href="#solutions">
                     <span className="hero-scroll-icon">
-                        <ArrowDown size={16} aria-hidden />
+                        <ArrowDown size={15} aria-hidden />
                     </span>
-                    {english ? 'Browse the ranges' : 'Voir les gammes'}
+                    {english
+                        ? 'Explore the applications'
+                        : 'Voir les applications'}
                 </a>
             </div>
         </section>

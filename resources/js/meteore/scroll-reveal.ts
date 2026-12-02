@@ -1,6 +1,7 @@
 import { useEffect, type RefObject } from 'react';
 
 const revealSelector = '[data-reveal]';
+const revealLead = 72;
 
 export function useScrollReveal(
     site: RefObject<HTMLDivElement | null>,
@@ -15,15 +16,51 @@ export function useScrollReveal(
         const pending = new Set<Element>();
         const observer = new IntersectionObserver(
             (entries) => {
-                for (const { target, isIntersecting } of entries) {
-                    if (!isIntersecting || !pending.delete(target)) continue;
-                    seen.add(target);
-                    observer.unobserve(target);
-                    target.setAttribute('data-reveal-state', 'visible');
+                for (const {
+                    target,
+                    isIntersecting,
+                    boundingClientRect,
+                } of entries) {
+                    if (!isIntersecting || !pending.has(target)) continue;
+
+                    const lead = window.innerHeight - boundingClientRect.top;
+                    const inView = Math.min(lead, boundingClientRect.height);
+                    const jumpedIntoView =
+                        inView > Math.min(110, boundingClientRect.height / 2);
+                    reveal(target, !jumpedIntoView);
                 }
             },
-            { rootMargin: '0px 0px -32px 0px' },
+            { rootMargin: `0px 0px ${revealLead}px 0px` },
         );
+
+        function reveal(element: Element, animate: boolean) {
+            pending.delete(element);
+            seen.add(element);
+            observer.unobserve(element);
+            if (animate) {
+                element.setAttribute('data-reveal-state', 'visible');
+            } else {
+                element.removeAttribute('data-reveal-state');
+            }
+        }
+
+        function revealAncestors(element: Element | null) {
+            for (
+                let current = element?.closest(revealSelector);
+                current && root.contains(current);
+                current = current.parentElement?.closest(revealSelector)
+            ) {
+                reveal(current, false);
+            }
+        }
+
+        function handleFocus(event: FocusEvent) {
+            if (event.target instanceof Element) revealAncestors(event.target);
+        }
+
+        function revealAnchor() {
+            revealAncestors(document.querySelector(':target'));
+        }
 
         function observe(elements: Iterable<Element>) {
             // Leave anything already reached visible, including deep links.
@@ -33,7 +70,7 @@ export function useScrollReveal(
             const offscreen = candidates.filter((element) => {
                 if (
                     element.getBoundingClientRect().top >=
-                    window.innerHeight - 32
+                    window.innerHeight - 16
                 )
                     return true;
                 seen.add(element);
@@ -80,13 +117,18 @@ export function useScrollReveal(
             stopObserving();
             if (motion.matches) return;
 
+            revealAnchor();
             observe(root.querySelectorAll(revealSelector));
             changes.observe(root, { childList: true, subtree: true });
         }
 
         syncMotion();
+        root.addEventListener('focusin', handleFocus);
+        window.addEventListener('hashchange', revealAnchor);
         motion.addEventListener('change', syncMotion);
         return () => {
+            root.removeEventListener('focusin', handleFocus);
+            window.removeEventListener('hashchange', revealAnchor);
             motion.removeEventListener('change', syncMotion);
             stopObserving();
         };
