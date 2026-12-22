@@ -10,12 +10,7 @@ import {
     ShieldCheck,
     Wrench,
 } from 'lucide-react';
-import {
-    congoOffice,
-    exportEmail,
-    internationalOffice,
-    phoneHref,
-} from './markets';
+import { congoOffice, internationalOffice, phoneHref } from './markets';
 import { navigation, presentationLinks } from './navigation';
 import { PageLink } from './page-link';
 import { PageHero } from './pages';
@@ -450,6 +445,8 @@ export function AlloMoteur({ english }: { english: boolean }) {
     );
 }
 
+const footerEmail = 'contact.fr@meteoreoil.com';
+
 export function Footer({
     english,
     whatsappUrl,
@@ -464,10 +461,25 @@ export function Footer({
                     <div className="footer-contact" data-reveal="rise">
                         <h2 className="footer-heading">Contact</h2>
                         <address>
-                            <p>{internationalOffice.address}</p>
-                            <p>{congoOffice.address}</p>
-                            <a href={`mailto:${exportEmail}`}>
-                                <Mail size={15} aria-hidden /> {exportEmail}
+                            <p>
+                                <strong>Météore</strong>
+                            </p>
+                            <p>
+                                {english
+                                    ? 'A brand of OBCITO ENERGIES'
+                                    : 'La marque de l’entreprise OBCITO ENERGIES'}
+                            </p>
+                            <p>3 rue de l’Arrivée</p>
+                            <p>75015 Paris – France</p>
+                            <a href={phoneHref(internationalOffice.phone)}>
+                                <Phone size={15} aria-hidden />
+                                <span>
+                                    {english ? 'Tel.' : 'Tél.'}{' '}
+                                    {internationalOffice.phone}
+                                </span>
+                            </a>
+                            <a href={`mailto:${footerEmail}`}>
+                                <Mail size={15} aria-hidden /> {footerEmail}
                             </a>
                             <PageLink className="footer-brand" href="/">
                                 <img
@@ -478,19 +490,6 @@ export function Footer({
                                     loading="lazy"
                                 />
                             </PageLink>
-                            <a href={phoneHref(internationalOffice.phone)}>
-                                <Phone size={15} aria-hidden />
-                                <span>
-                                    International · {internationalOffice.phone}
-                                </span>
-                            </a>
-                            <a href={phoneHref(congoOffice.phone)}>
-                                <Phone size={15} aria-hidden />
-                                <span>
-                                    {english ? 'DR Congo' : 'RD Congo'} ·{' '}
-                                    {congoOffice.phone}
-                                </span>
-                            </a>
                             {whatsappUrl && (
                                 <a href={whatsappUrl}>WhatsApp Business</a>
                             )}
