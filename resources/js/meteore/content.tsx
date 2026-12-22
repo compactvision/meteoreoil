@@ -10,7 +10,7 @@ import {
     ShieldCheck,
     Wrench,
 } from 'lucide-react';
-import { congoOffice, internationalOffice, phoneHref } from './markets';
+import { internationalOffice, phoneHref } from './markets';
 import { navigation, presentationLinks } from './navigation';
 import { PageLink } from './page-link';
 import { PageHero } from './pages';
@@ -420,9 +420,9 @@ export function AlloMoteur({ english }: { english: boolean }) {
             >
                 <a
                     className="button primary"
-                    href={phoneHref(congoOffice.phone)}
+                    href={phoneHref(internationalOffice.phone)}
                 >
-                    {english ? 'Call Kinshasa' : 'Appeler à Kinshasa'}
+                    {english ? 'Call us' : 'Nous appeler'}
                 </a>
                 <PageLink
                     className="button page-masthead-secondary"
