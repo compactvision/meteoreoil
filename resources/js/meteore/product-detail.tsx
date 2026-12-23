@@ -5,6 +5,7 @@ import '../../css/catalog-experience.css';
 import {
     englishFilters,
     filters,
+    inFamily,
     productHref,
     products,
     type Product,
@@ -352,7 +353,7 @@ export function LubricantFinder({
     const [result, setResult] = useState<FinderResult>();
     const categories: readonly number[] = equipment[vehicle].categories;
     const families = english ? englishFilters : filters;
-    const subset = products.filter((product) => product.category === category);
+    const subset = products.filter((product) => inFamily(product, category));
     const grades = [...new Set(subset.map((product) => product.grade))];
     const standards = [...new Set(subset.flatMap((product) => product.specs))];
     const Heading = headingLevel === 1 ? 'h1' : 'h2';

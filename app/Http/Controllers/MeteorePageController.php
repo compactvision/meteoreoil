@@ -104,7 +104,11 @@ class MeteorePageController extends Controller
                 }
                 $props['market'] = $detail;
                 $indexable = isset(MeteoreMarkets::contacts()[$detail]);
-                $country = class_exists(\Locale::class) ? (\Locale::getDisplayRegion('und_'.$detail, $language) ?: $detail) : $detail;
+                $country = match (true) {
+                    $detail === 'CD' => $english ? 'DR Congo' : 'RD Congo',
+                    class_exists(\Locale::class) => \Locale::getDisplayRegion('und_'.$detail, $language) ?: $detail,
+                    default => $detail,
+                };
                 $path = "distributeurs/{$detail}";
                 $title .= " · {$country}";
                 $description = $english ? "MÉTÉORE sales and availability information for {$country}." : "Contacts commerciaux et disponibilité des produits MÉTÉORE pour ce marché : {$country}.";

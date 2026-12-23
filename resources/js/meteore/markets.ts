@@ -7,10 +7,18 @@ const countryNames = {
     fr: new Intl.DisplayNames('fr', { type: 'region' }),
 };
 
+const nameOverrides: Partial<Record<string, { fr: string; en: string }>> = {
+    CD: { fr: 'RD Congo', en: 'DR Congo' },
+};
+
+function displayName(code: string, language: 'fr' | 'en') {
+    return nameOverrides[code]?.[language] ?? countryNames[language].of(code);
+}
+
 export function getCountryName(country: string, english: boolean) {
     const code = country.toUpperCase();
     if (!countryCodes.includes(code)) return undefined;
-    return countryNames[english ? 'en' : 'fr'].of(code);
+    return displayName(code, english ? 'en' : 'fr');
 }
 
 export function getCountries(english: boolean) {
@@ -18,7 +26,7 @@ export function getCountries(english: boolean) {
     return countryCodes
         .map((code) => ({
             code,
-            name: countryNames[language].of(code) ?? code,
+            name: displayName(code, language) ?? code,
         }))
         .sort((first, second) =>
             first.name.localeCompare(second.name, language),
@@ -42,6 +50,8 @@ type SalesPoint = {
 export type MarketStatus = 'active' | 'launching' | 'seeking_partners';
 
 type MarketRecord = {
+    label?: string;
+    labelEn?: string;
     city?: string;
     emails?: string[];
     address?: string;

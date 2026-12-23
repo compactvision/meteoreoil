@@ -13,6 +13,7 @@ import {
     englishFilters,
     filters,
     getProductBySlug,
+    inFamily,
     productHref,
     products,
     type Product,
@@ -170,7 +171,7 @@ function Catalog({
     const search = normalize(query.trim());
     const results = products.filter(
         (product) =>
-            (category === 0 || product.category === category) &&
+            (category === 0 || inFamily(product, category)) &&
             product.protection <= level &&
             normalize(
                 [

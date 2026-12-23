@@ -54,7 +54,8 @@
         "specs": ["API SL/CF", "ACEA A3/B4"],
         "category": 1,
         "protection": 2,
-        "sizes": [1, 5, 20, 210]
+        "sizes": [1, 5, 20, 210],
+        "alsoIn": [2]
     },
     {
         "id": 5,
@@ -72,21 +73,6 @@
         "sizes": [1, 5, 20, 210]
     },
     {
-        "id": 6,
-        "slug": "10w40-hu0082",
-        "name": "10W40",
-        "grade": "10W40",
-        "type": "Semi-synthétique",
-        "typeEn": "Semi-synthetic",
-        "code": "HU0082",
-        "description": "Huile semi-synthétique pour moteurs des voitures particulières.",
-        "descriptionEn": "Semi-synthetic engine oil for passenger cars.",
-        "specs": ["ACEA A2/B2", "API SL/CF"],
-        "category": 1,
-        "protection": 3,
-        "sizes": [1, 5, 20, 210]
-    },
-    {
         "id": 7,
         "slug": "10w40-hu0085",
         "name": "10W40",
@@ -99,7 +85,8 @@
         "specs": ["ACEA A3/B4", "API SL", "MB 229.1"],
         "category": 1,
         "protection": 3,
-        "sizes": [1, 5, 20, 210]
+        "sizes": [1, 5, 20, 210],
+        "alsoIn": [2]
     },
     {
         "id": 8,
@@ -113,7 +100,8 @@
         "specs": ["ACEA A3/B4", "ACEA C3", "API SN/CF"],
         "category": 1,
         "protection": 4,
-        "sizes": [1, 5, 20, 210]
+        "sizes": [1, 5, 20, 210],
+        "alsoIn": [2]
     },
     {
         "id": 9,
@@ -130,17 +118,44 @@
         "sizes": [1, 5, 20, 210]
     },
     {
-        "id": 10,
-        "slug": "15w40-poids-lourds",
-        "name": "15W40",
-        "grade": "15W40",
+        "id": 23,
+        "slug": "5w30",
+        "name": "5W30",
+        "grade": "5W30",
+        "type": "Synthétique",
+        "typeEn": "Synthetic",
+        "description": "Huile synthétique pour moteurs essence et diesel des voitures particulières récentes.",
+        "descriptionEn": "Synthetic oil for petrol and diesel engines in newer passenger cars.",
+        "specs": ["ACEA C3", "API SN/CF"],
+        "category": 1,
+        "protection": 4,
+        "sizes": [1, 5, 20, 210]
+    },
+    {
+        "id": 24,
+        "slug": "10w30",
+        "name": "10W30",
+        "grade": "10W30",
+        "type": "Semi-synthétique",
+        "typeEn": "Semi-synthetic",
+        "description": "Huile semi-synthétique pour moteurs essence et diesel des voitures particulières.",
+        "descriptionEn": "Semi-synthetic oil for petrol and diesel engines in passenger cars.",
+        "specs": ["ACEA A3/B4", "API SL/CF"],
+        "category": 1,
+        "protection": 3,
+        "sizes": [1, 5, 20, 210]
+    },
+    {
+        "id": 25,
+        "slug": "15w30",
+        "name": "15W30",
+        "grade": "15W30",
         "type": "Minérale",
         "typeEn": "Mineral",
-        "code": "HU0002",
-        "description": "Huile minérale pour moteurs essence et diesel, référencée dans la gamme poids lourds.",
-        "descriptionEn": "Mineral oil for petrol and diesel engines, listed in the heavy-duty range.",
-        "specs": ["API SL/CF", "API SF/CC", "ACEA A3/B4"],
-        "category": 2,
+        "description": "Huile minérale pour moteurs essence et diesel, voitures particulières et utilitaires légers.",
+        "descriptionEn": "Mineral oil for petrol and diesel engines in passenger cars and light commercial vehicles.",
+        "specs": ["API SL/CF"],
+        "category": 1,
         "protection": 2,
         "sizes": [1, 5, 20, 210]
     },
@@ -157,63 +172,6 @@
         "specs": ["ACEA E7", "API CI-4/SL", "ALLISON C4", "MB 228.3"],
         "category": 2,
         "protection": 4,
-        "sizes": [1, 5, 20, 210]
-    },
-    {
-        "id": 12,
-        "slug": "20w50-poids-lourds",
-        "name": "20W50",
-        "grade": "20W50",
-        "type": "Minérale",
-        "typeEn": "Mineral",
-        "code": "HU0003",
-        "description": "Huile minérale pour moteurs essence et diesel, référencée dans la gamme poids lourds.",
-        "descriptionEn": "Mineral oil for petrol and diesel engines, listed in the heavy-duty range.",
-        "specs": ["ACEA A3/B4/E7", "API CI-4/SL", "ALLISON C4"],
-        "category": 2,
-        "protection": 3,
-        "sizes": [1, 5, 20, 210]
-    },
-    {
-        "id": 13,
-        "slug": "5w40-poids-lourds",
-        "name": "5W40",
-        "grade": "5W40",
-        "type": "Semi-synthétique",
-        "typeEn": "Semi-synthetic",
-        "description": "Additifs anti-usure et anticorrosion de haute qualité, meilleure résistance au vieillissement et aux températures extrêmes.",
-        "descriptionEn": "Heavy-duty engine oil with anti-wear and corrosion inhibitors, formulated for resistance to ageing and extreme temperatures.",
-        "specs": ["ACEA E7/E9", "API CJ-4/SM"],
-        "category": 2,
-        "protection": 4,
-        "sizes": [1, 5, 20, 210]
-    },
-    {
-        "id": 14,
-        "slug": "15w50-poids-lourds",
-        "name": "15W50",
-        "grade": "15W50",
-        "type": "Semi-synthétique",
-        "typeEn": "Semi-synthetic",
-        "description": "Huiles de base hautement raffinées, résistance accrue aux hautes températures et au vieillissement.",
-        "descriptionEn": "Heavy-duty engine oil with highly refined base oils, formulated for resistance to high temperatures and ageing.",
-        "specs": ["ACEA A3/B4, E7", "API CI-4/SL"],
-        "category": 2,
-        "protection": 4,
-        "sizes": [1, 5, 20, 210]
-    },
-    {
-        "id": 15,
-        "slug": "10w40-poids-lourds",
-        "name": "10W40",
-        "grade": "10W40",
-        "type": "Synthétique",
-        "typeEn": "Synthetic",
-        "description": "Huile synthétique pour moteurs diesel fortement suralimentés de poids lourds. Respectez les intervalles de vidange prescrits par le constructeur.",
-        "descriptionEn": "Synthetic engine oil for highly turbocharged heavy-duty diesel engines. Follow the oil change intervals set by the manufacturer.",
-        "specs": ["ACEA E4/E6/E7/E9", "API CJ-4"],
-        "category": 2,
-        "protection": 5,
         "sizes": [1, 5, 20, 210]
     },
     {

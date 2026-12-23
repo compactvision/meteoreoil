@@ -25,9 +25,12 @@ const productPhotos = {
         ['sae50-1l', '1 L'],
         ['sae50-20l', '20 L'],
     ],
+    '5W30': [['5w30-5l', illustration]],
     '5W40': [['5w40-5l', illustration]],
     '5W50': [['5w50-5l', illustration]],
+    '10W30': [['10w30-5l', illustration]],
     '10W40': [['10w40-5l', illustration]],
+    '15W30': [['15w30-5l', illustration]],
     '15W40': [['15w40-5l', illustration]],
     '15W40 E7': [['15w40-e7-5l', illustration]],
     '15W50': [['15w50-5l', illustration]],
@@ -61,9 +64,12 @@ const productPhotos = {
 const engineGrades = [
     'SAE 40',
     'SAE 50',
+    '5W30',
     '5W40',
     '5W50',
+    '10W30',
     '10W40',
+    '15W30',
     '15W40',
     '15W50',
     '20W50',
@@ -81,6 +87,7 @@ export const englishFilters = [
 
 type LocalizedDocuments = Partial<Record<'fr' | 'en', string>>;
 type ProductRecord = (typeof productRecords)[number] & {
+    alsoIn?: number[];
     technicalDataSheet?: LocalizedDocuments;
     safetyDataSheet?: LocalizedDocuments;
 };
@@ -104,6 +111,10 @@ export const products = productRecords
     );
 
 export type Product = (typeof products)[number];
+
+export function inFamily(product: Product, family: number) {
+    return product.category === family || !!product.alsoIn?.includes(family);
+}
 
 export function productHref({ slug }: Product) {
     return `/produits/${slug}`;

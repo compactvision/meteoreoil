@@ -192,12 +192,25 @@ export function ContactPage({
                     </div>
                     <div className="page-feature-grid contact-grid">
                         {contactOffices.map(
-                            ([code, { city, address, emails, phone }]) => (
+                            ([
+                                code,
+                                {
+                                    label,
+                                    labelEn,
+                                    city,
+                                    address,
+                                    emails,
+                                    phone,
+                                },
+                            ]) => (
                                 <article key={code}>
                                     <span className="page-feature-icon">
                                         <MapPin size={20} aria-hidden />
                                     </span>
-                                    <h3>{getCountryName(code, english)}</h3>
+                                    <h3>
+                                        {(english ? labelEn : label) ??
+                                            getCountryName(code, english)}
+                                    </h3>
                                     <address className="contact-card-address">
                                         <p className="contact-location">
                                             {city}

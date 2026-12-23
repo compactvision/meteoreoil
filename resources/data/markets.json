@@ -14,7 +14,6 @@
         },
         "CD": {
             "city": "Kinshasa",
-            "address": "63 avenue Colonel Mondjiba, Cotex, Kinshasa",
             "emails": ["contact.cd@meteoreoil.com"],
             "phone": "+243 841 920 267"
         },
@@ -25,6 +24,12 @@
         "SN": {
             "city": "Dakar",
             "emails": ["contact.sn@meteoreoil.com"]
+        },
+        "RE": {
+            "label": "Afrique océan Indien",
+            "labelEn": "Africa – Indian Ocean",
+            "city": "Île de la Réunion",
+            "emails": ["contact.reu@meteoreoil.com"]
         }
     }
 }
